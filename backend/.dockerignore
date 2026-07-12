@@ -1,0 +1,12 @@
+node_modules
+dist
+uploads/*
+!uploads/products
+!uploads/categories
+!uploads/banners
+.env
+.env.local
+npm-debug.log
+.git
+.gitignore
+*.md

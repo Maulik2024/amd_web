@@ -1,0 +1,196 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum AdminRole {
+  SUPER_ADMIN
+  ADMIN
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  PROCESSING
+  SHIPPED
+  DELIVERED
+  CANCELLED
+}
+
+enum BannerPosition {
+  HOME_DESKTOP
+  HOME_MOBILE
+}
+
+model Admin {
+  id           String    @id @default(uuid())
+  name         String
+  email        String    @unique
+  password     String
+  role         AdminRole @default(ADMIN)
+  refreshToken String?
+  isActive     Boolean   @default(true)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  @@map("admins")
+}
+
+model Category {
+  id              String    @id @default(uuid())
+  name            String
+  slug            String    @unique
+  description     String?
+  image           String?
+  sortOrder       Int       @default(0)
+  isActive        Boolean   @default(true)
+  seoTitle        String?
+  seoDescription  String?
+  metaKeywords    String?
+  products        Product[]
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@index([slug])
+  @@index([isActive, sortOrder])
+  @@map("categories")
+}
+
+model Product {
+  id              String         @id @default(uuid())
+  name            String
+  slug            String         @unique
+  sku             String         @unique
+  shortDescription String?
+  description     String?
+  benefits        String?
+  ingredients     String?
+  howToUse        String?
+  price           Decimal        @db.Decimal(10, 2)
+  compareAtPrice  Decimal?       @db.Decimal(10, 2)
+  stock           Int            @default(0)
+  lowStockAlert   Int            @default(5)
+  unit            String?        @default("piece")
+  weight          String?
+  isFeatured      Boolean        @default(false)
+  isTrending      Boolean        @default(false)
+  isBestSeller    Boolean        @default(false)
+  isNewArrival    Boolean        @default(false)
+  isActive        Boolean        @default(true)
+  seoTitle        String?
+  seoDescription  String?
+  metaKeywords    String?
+  categoryId      String
+  category        Category       @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  images          ProductImage[]
+  orderItems      OrderItem[]
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+
+  @@index([slug])
+  @@index([categoryId])
+  @@index([isActive, isFeatured])
+  @@index([isActive, isTrending])
+  @@index([isActive, isBestSeller])
+  @@index([isActive, isNewArrival])
+  @@map("products")
+}
+
+model ProductImage {
+  id        String   @id @default(uuid())
+  productId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  url       String
+  altText   String?
+  sortOrder Int      @default(0)
+  isPrimary Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([productId])
+  @@map("product_images")
+}
+
+model Banner {
+  id        String         @id @default(uuid())
+  title     String
+  subtitle  String?
+  image     String
+  link      String?
+  position  BannerPosition @default(HOME_DESKTOP)
+  sortOrder Int            @default(0)
+  isActive  Boolean        @default(true)
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+
+  @@index([position, isActive, sortOrder])
+  @@map("banners")
+}
+
+model Order {
+  id            String      @id @default(uuid())
+  orderNumber   String      @unique
+  businessName  String?
+  customerName  String
+  mobileNumber  String
+  gstNumber     String?
+  address       String
+  city          String
+  state         String
+  pincode       String
+  grandTotal    Decimal     @db.Decimal(10, 2)
+  status        OrderStatus @default(PENDING)
+  notes         String?
+  whatsappSent  Boolean     @default(false)
+  items         OrderItem[]
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+
+  @@index([orderNumber])
+  @@index([status])
+  @@index([createdAt])
+  @@map("orders")
+}
+
+model OrderItem {
+  id         String   @id @default(uuid())
+  orderId    String
+  order      Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId  String
+  product    Product  @relation(fields: [productId], references: [id], onDelete: Restrict)
+  productName String
+  sku        String
+  quantity   Int
+  price      Decimal  @db.Decimal(10, 2)
+  total      Decimal  @db.Decimal(10, 2)
+  createdAt  DateTime @default(now())
+
+  @@index([orderId])
+  @@index([productId])
+  @@map("order_items")
+}
+
+model Settings {
+  id                String   @id @default(uuid())
+  siteName          String   @default("Beauty Store")
+  logo              String?
+  favicon           String?
+  whatsappNumber    String
+  contactPhone      String?
+  contactEmail      String?
+  address           String?
+  facebookUrl       String?
+  instagramUrl      String?
+  twitterUrl        String?
+  youtubeUrl        String?
+  seoTitle          String?
+  seoDescription    String?
+  metaKeywords      String?
+  freeShippingText  String?
+  updatedAt         DateTime @updatedAt
+
+  @@map("settings")
+}

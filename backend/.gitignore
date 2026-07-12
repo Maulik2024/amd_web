@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.env
+*.log
+uploads/products/*
+uploads/categories/*
+uploads/banners/*
+!uploads/products/.gitkeep
+!uploads/categories/.gitkeep
+!uploads/banners/.gitkeep
+!uploads/products/placeholder.webp
+!uploads/categories/placeholder.webp
+!uploads/banners/placeholder.webp
