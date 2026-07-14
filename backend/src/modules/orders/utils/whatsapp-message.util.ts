@@ -22,7 +22,16 @@ export function buildWhatsAppMessage(order: OrderWithItems): string {
   if (order.gstNumber) {
     lines.push(`GST No: ${order.gstNumber}`);
   }
-  lines.push(`Address: ${order.address}, ${order.city}, ${order.state} - ${order.pincode}`);
+  const addressLine = [
+    order.address,
+    [order.city, order.state].filter(Boolean).join(', '),
+    order.pincode,
+  ]
+    .filter(Boolean)
+    .join(', ');
+  if (addressLine) {
+    lines.push(`Address: ${addressLine}`);
+  }
   lines.push('');
   lines.push('*Order Items:*');
 

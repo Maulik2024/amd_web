@@ -1,19 +1,19 @@
 import { CategoryGrid } from '@/components/shared/category-grid';
-import { ContactInfoStrip } from '@/components/shared/contact-info-strip';
+// import { ContactInfoStrip } from '@/components/shared/contact-info-strip';
 import { FaqSection } from '@/components/shared/faq-section';
 import { HeroSlider } from '@/components/shared/hero-slider';
-import { InstagramGallery } from '@/components/shared/instagram-gallery';
-import { NewsletterBanner } from '@/components/shared/newsletter-banner';
+// import { InstagramGallery } from '@/components/shared/instagram-gallery';
+// import { NewsletterBanner } from '@/components/shared/newsletter-banner';
 import { ProductSection } from '@/components/shared/product-section';
-import { Testimonials } from '@/components/shared/testimonials';
+// import { Testimonials } from '@/components/shared/testimonials';
 import { WhyChooseUs } from '@/components/shared/why-choose-us';
 import { apiFetch } from '@/lib/api';
-import type { ApiListResponse, ApiResponse, Banner, Category, Product, Settings } from '@/types';
+import type { ApiListResponse, ApiResponse, Banner, Category, Product } from '@/types';
 
 export const revalidate = 60;
 
 async function getHomeData() {
-  const [banners, categories, trending, bestSellers, newArrivals, featured, settings] =
+  const [banners, categories, trending, bestSellers, newArrivals, featured] =
     await Promise.all([
       apiFetch<ApiResponse<Banner[]>>('/banners', { params: { position: 'HOME_DESKTOP' } }).catch(
         () => ({ data: [] }),
@@ -31,7 +31,6 @@ async function getHomeData() {
       apiFetch<ApiListResponse<Product>>('/products', { params: { isFeatured: true, limit: 8 } }).catch(
         () => ({ data: [] }),
       ),
-      apiFetch<ApiResponse<Settings>>('/settings').catch(() => ({ data: null })),
     ]);
 
   return {
@@ -41,12 +40,11 @@ async function getHomeData() {
     bestSellers: bestSellers.data,
     newArrivals: newArrivals.data,
     featured: featured.data,
-    settings: settings.data,
   };
 }
 
 export default async function HomePage() {
-  const { banners, categories, trending, bestSellers, newArrivals, featured, settings } =
+  const { banners, categories, trending, bestSellers, newArrivals, featured } =
     await getHomeData();
 
   return (
@@ -78,11 +76,11 @@ export default async function HomePage() {
         viewAllHref="/products?isFeatured=true"
       />
       <WhyChooseUs />
-      <Testimonials />
+      {/* <Testimonials /> */}
       <FaqSection />
-      <NewsletterBanner />
-      <InstagramGallery handle={`@${(settings?.siteName || 'beautystore').toLowerCase().replace(/\s+/g, '')}`} />
-      <ContactInfoStrip settings={settings} />
+      {/* <NewsletterBanner /> */}
+      {/* <InstagramGallery handle={`@${(settings?.siteName || 'beautystore').toLowerCase().replace(/\s+/g, '')}`} /> */}
+      {/* <ContactInfoStrip settings={settings} /> */}
     </>
   );
 }

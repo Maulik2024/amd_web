@@ -1,6 +1,7 @@
 import { Footer } from '@/components/shared/footer';
 import { Header } from '@/components/shared/header';
 import { apiFetch } from '@/lib/api';
+import { getSiteName } from '@/lib/site';
 import type { ApiResponse, Settings } from '@/types';
 
 async function getSettings(): Promise<Settings | null> {
@@ -17,7 +18,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
 
   return (
     <>
-      <Header siteName={settings?.siteName || 'Beauty Store'} />
+      <Header siteName={getSiteName(settings?.siteName)} />
       <main className="min-h-screen">{children}</main>
       <Footer settings={settings} />
     </>

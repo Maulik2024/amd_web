@@ -23,9 +23,9 @@ export class OrderItemInputDto {
 }
 
 export class CreateOrderDto {
-  @IsOptional()
   @IsString()
-  businessName?: string;
+  @IsNotEmpty({ message: 'Business name is required' })
+  businessName: string;
 
   @IsString()
   @IsNotEmpty({ message: 'Contact person name is required' })
@@ -38,20 +38,21 @@ export class CreateOrderDto {
   @IsString()
   gstNumber?: string;
 
+  @IsOptional()
   @IsString()
-  @IsNotEmpty({ message: 'Address is required' })
-  address: string;
+  address?: string;
 
+  @IsOptional()
   @IsString()
-  @IsNotEmpty({ message: 'City is required' })
-  city: string;
+  city?: string;
 
+  @IsOptional()
   @IsString()
-  @IsNotEmpty({ message: 'State is required' })
-  state: string;
+  state?: string;
 
-  @Matches(/^[0-9]{6}$/, { message: 'Pincode must be a valid 6-digit number' })
-  pincode: string;
+  @IsOptional()
+  @Matches(/^$|^[0-9]{6}$/, { message: 'Pincode must be a valid 6-digit number' })
+  pincode?: string;
 
   @IsOptional()
   @IsString()

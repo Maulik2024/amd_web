@@ -19,7 +19,7 @@ export class SettingsService {
 
     return this.prisma.settings.create({
       data: {
-        siteName: this.config.get<string>('NEXT_PUBLIC_SITE_NAME') || 'Beauty Store',
+        siteName: this.config.get<string>('NEXT_PUBLIC_SITE_NAME') || 'Amd Marketing',
         whatsappNumber: this.config.get<string>('SELLER_WHATSAPP_NUMBER') || '919999999999',
       },
     });

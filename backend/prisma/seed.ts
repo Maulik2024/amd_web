@@ -33,12 +33,12 @@ async function main() {
   if (!existingSettings) {
     await prisma.settings.create({
       data: {
-        siteName: process.env.NEXT_PUBLIC_SITE_NAME || 'Beauty Store',
+        siteName: process.env.NEXT_PUBLIC_SITE_NAME || 'Amd Marketing',
         whatsappNumber: process.env.SELLER_WHATSAPP_NUMBER || '919999999999',
         contactPhone: process.env.SELLER_WHATSAPP_NUMBER || '919999999999',
         contactEmail: 'orders@beautystore.com',
         address: '123 Beauty Lane, Mumbai, Maharashtra, India',
-        seoTitle: 'Beauty Store - Premium Personal Care & Beauty Products',
+        seoTitle: 'Amd Marketing - Premium Personal Care & Beauty Products',
         seoDescription:
           'Shop premium skincare, haircare and personal care products at wholesale prices for your business.',
         freeShippingText: 'Free shipping on bulk orders above Rs. 5000',
@@ -74,7 +74,7 @@ async function main() {
         image: '/uploads/categories/placeholder.webp',
         sortOrder: i,
         isActive: true,
-        seoTitle: `${c.name} - Beauty Store`,
+        seoTitle: `${c.name} - Amd Marketing`,
         seoDescription: c.description,
       },
     });
@@ -149,7 +149,7 @@ async function main() {
         isBestSeller: !!t.bestSeller,
         isNewArrival: !!t.newArrival,
         isActive: true,
-        seoTitle: `${t.name} - Buy Online | Beauty Store`,
+        seoTitle: `${t.name} - Buy Online | Amd Marketing`,
         seoDescription: `Shop ${t.name} at the best wholesale price. Fast delivery for business orders.`,
         images: {
           create: [

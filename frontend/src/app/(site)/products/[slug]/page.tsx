@@ -37,7 +37,7 @@ export async function generateMetadata({ params }: PageProps) {
   const product = await getProduct(slug);
   if (!product) return { title: 'Product Not Found' };
   return {
-    title: product.seoTitle || `${product.name} - Beauty Store`,
+    title: product.seoTitle || `${product.name} - Amd Marketing`,
     description: product.seoDescription || product.shortDescription || undefined,
     keywords: product.metaKeywords || undefined,
   };

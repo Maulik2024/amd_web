@@ -3,6 +3,7 @@ import { Fraunces, Manrope } from 'next/font/google';
 import { Providers } from '@/components/providers';
 import { Toaster } from '@/components/ui/toaster';
 import { apiFetch } from '@/lib/api';
+import { getSiteName } from '@/lib/site';
 import type { ApiResponse, Settings } from '@/types';
 import './globals.css';
 
@@ -31,7 +32,7 @@ async function getSettings(): Promise<Settings | null> {
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSettings();
   return {
-    title: settings?.seoTitle || settings?.siteName || 'Beauty Store',
+    title: settings?.seoTitle || getSiteName(settings?.siteName),
     description:
       settings?.seoDescription ||
       'Premium personal care and beauty products for business and retail ordering.',

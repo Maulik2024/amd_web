@@ -88,10 +88,10 @@ export interface Order {
   customerName: string;
   mobileNumber: string;
   gstNumber?: string | null;
-  address: string;
-  city: string;
-  state: string;
-  pincode: string;
+  address?: string | null;
+  city?: string | null;
+  state?: string | null;
+  pincode?: string | null;
   grandTotal: string | number;
   status: OrderStatus;
   notes?: string | null;
