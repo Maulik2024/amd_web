@@ -185,14 +185,17 @@ export function ProductForm({ product }: { product?: Product }) {
               </SelectContent>
             </Select>
           </div>
+          {/* Short Description control temporarily hidden
           <div className="sm:col-span-2">
             <Label>Short Description</Label>
             <Textarea value={form.shortDescription} onChange={(e) => set('shortDescription', e.target.value)} />
           </div>
+          */}
           <div className="sm:col-span-2">
-            <Label>Full Description</Label>
+            <Label>Description</Label>
             <Textarea rows={4} value={form.description} onChange={(e) => set('description', e.target.value)} />
           </div>
+          {/* Benefits, Ingredients and How To Use controls temporarily hidden
           <div className="sm:col-span-2">
             <Label>Benefits</Label>
             <Textarea value={form.benefits} onChange={(e) => set('benefits', e.target.value)} />
@@ -205,6 +208,7 @@ export function ProductForm({ product }: { product?: Product }) {
             <Label>How To Use</Label>
             <Textarea value={form.howToUse} onChange={(e) => set('howToUse', e.target.value)} />
           </div>
+          */}
         </div>
       </section>
 
@@ -212,11 +216,11 @@ export function ProductForm({ product }: { product?: Product }) {
         <h2 className="font-display text-lg text-ink mb-5">Pricing &amp; Inventory</h2>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-5">
           <div>
-            <Label>Price (₹) *</Label>
+            <Label>Actual Price (₹) *</Label>
             <Input type="number" value={form.price} onChange={(e) => set('price', e.target.value)} />
           </div>
           <div>
-            <Label>Compare-at Price (₹)</Label>
+            <Label>Our Price (₹)</Label>
             <Input type="number" value={form.compareAtPrice} onChange={(e) => set('compareAtPrice', e.target.value)} />
           </div>
           <div>
@@ -229,7 +233,14 @@ export function ProductForm({ product }: { product?: Product }) {
           </div>
           <div>
             <Label>Unit</Label>
-            <Input value={form.unit} onChange={(e) => set('unit', e.target.value)} placeholder="piece, ml, gm" />
+            <Select value={form.unit} onValueChange={(v) => set('unit', v)}>
+              <SelectTrigger><SelectValue placeholder="Select unit" /></SelectTrigger>
+              <SelectContent>
+                {['piece', 'ml', 'gm', 'kg', 'litre', 'pack', 'box', 'set'].map((u) => (
+                  <SelectItem key={u} value={u}>{u}</SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
           </div>
           <div>
             <Label>Weight / Volume</Label>
@@ -297,6 +308,7 @@ export function ProductForm({ product }: { product?: Product }) {
         </div>
       </section>
 
+      {/* SEO section temporarily removed
       <section className="bg-white rounded-2xl border border-ink/10 p-6">
         <h2 className="font-display text-lg text-ink mb-5">SEO</h2>
         <div className="space-y-4">
@@ -314,6 +326,7 @@ export function ProductForm({ product }: { product?: Product }) {
           </div>
         </div>
       </section>
+      */}
 
       <div className="flex gap-3 pb-10">
         <Button variant="primary" size="lg" onClick={handleSave} disabled={saving}>

@@ -145,7 +145,7 @@ export default function AdminCategoriesPage() {
               />
             </div>
             <div>
-              <Label>Category Image</Label>
+              <Label>Category Image {!editing && '*'}</Label>
               <Input type="file" accept="image/*" onChange={(e) => setImageFile(e.target.files?.[0] || null)} />
             </div>
             <div>
@@ -156,6 +156,7 @@ export default function AdminCategoriesPage() {
                 onChange={(e) => setForm({ ...form, sortOrder: Number(e.target.value) })}
               />
             </div>
+            {/* SEO Title and SEO Description controls temporarily hidden
             <div>
               <Label>SEO Title</Label>
               <Input value={form.seoTitle} onChange={(e) => setForm({ ...form, seoTitle: e.target.value })} />
@@ -167,7 +168,13 @@ export default function AdminCategoriesPage() {
                 onChange={(e) => setForm({ ...form, seoDescription: e.target.value })}
               />
             </div>
-            <Button variant="primary" className="w-full" onClick={handleSave} disabled={saving || !form.name}>
+            */}
+            <Button
+              variant="primary"
+              className="w-full"
+              onClick={handleSave}
+              disabled={saving || !form.name || (!editing && !imageFile)}
+            >
               {saving ? 'Saving...' : 'Save Category'}
             </Button>
           </div>
