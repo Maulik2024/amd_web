@@ -21,23 +21,7 @@ export class CreateProductDto {
 
   @IsOptional()
   @IsString()
-  shortDescription?: string;
-
-  @IsOptional()
-  @IsString()
   description?: string;
-
-  @IsOptional()
-  @IsString()
-  benefits?: string;
-
-  @IsOptional()
-  @IsString()
-  ingredients?: string;
-
-  @IsOptional()
-  @IsString()
-  howToUse?: string;
 
   @Type(() => Number)
   @IsNumber()
@@ -96,16 +80,4 @@ export class CreateProductDto {
   @Type(() => Boolean)
   @IsBoolean()
   isActive?: boolean = true;
-
-  @IsOptional()
-  @IsString()
-  seoTitle?: string;
-
-  @IsOptional()
-  @IsString()
-  seoDescription?: string;
-
-  @IsOptional()
-  @IsString()
-  metaKeywords?: string;
 }

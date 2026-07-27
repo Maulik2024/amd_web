@@ -4,7 +4,7 @@ import { ProductFilters } from '@/components/shared/product-filters';
 import { apiFetch } from '@/lib/api';
 import type { ApiListResponse, ApiResponse, Category, Product } from '@/types';
 
-export const metadata = { title: 'Shop All Products - Beauty Store' };
+export const metadata = { title: 'Shop All Products - Amd Marketing' };
 
 interface PageProps {
   searchParams: Promise<Record<string, string | undefined>>;

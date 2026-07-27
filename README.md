@@ -1,4 +1,4 @@
-# Beauty Store — Personal Care & Beauty B2B Ordering Platform
+# Amd Marketing — Personal Care & Beauty B2B Ordering Platform
 
 A production-ready ordering platform for personal care and beauty products. Customers browse,
 search, and add products to a cart, then submit their business/delivery details at checkout.

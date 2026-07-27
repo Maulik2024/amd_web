@@ -13,12 +13,16 @@ export class CategoriesService {
   ) {}
 
   async create(dto: CreateCategoryDto, imageFile?: Express.Multer.File) {
+    if (!imageFile) {
+      throw new BadRequestException('Category image is required');
+    }
+
     const slug = await generateUniqueSlug(dto.name, async (candidate) => {
       const found = await this.prisma.category.findUnique({ where: { slug: candidate } });
       return !!found;
     });
 
-    const image = imageFile ? await this.uploads.saveImage(imageFile, 'categories') : undefined;
+    const image = await this.uploads.saveImage(imageFile, 'categories');
 
     return this.prisma.category.create({
       data: { ...dto, slug, image },

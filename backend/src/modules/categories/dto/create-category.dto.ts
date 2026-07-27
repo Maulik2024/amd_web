@@ -20,16 +20,4 @@ export class CreateCategoryDto {
   @Type(() => Boolean)
   @IsBoolean()
   isActive?: boolean = true;
-
-  @IsOptional()
-  @IsString()
-  seoTitle?: string;
-
-  @IsOptional()
-  @IsString()
-  seoDescription?: string;
-
-  @IsOptional()
-  @IsString()
-  metaKeywords?: string;
 }

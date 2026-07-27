@@ -175,7 +175,7 @@ model OrderItem {
 
 model Settings {
   id                String   @id @default(uuid())
-  siteName          String   @default("Beauty Store")
+  siteName          String   @default("Amd Marketing")
   logo              String?
   favicon           String?
   whatsappNumber    String

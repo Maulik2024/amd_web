@@ -36,7 +36,7 @@ async function bootstrap() {
   app.useStaticAssets(path.join(process.cwd(), 'uploads'), { prefix: '/uploads' });
 
   const config = new DocumentBuilder()
-    .setTitle('Beauty Platform API')
+    .setTitle('Amd Marketing API')
     .setDescription('Personal Care & Beauty B2B Ordering Platform API')
     .setVersion('1.0')
     .addBearerAuth()

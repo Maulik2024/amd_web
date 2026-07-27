@@ -85,10 +85,20 @@ export default function AdminOrderDetailPage() {
         <Card>
           <CardContent className="p-6">
             <h2 className="font-display text-lg text-ink mb-4">Shipping Address</h2>
-            <p className="text-sm text-ink-light leading-relaxed">
-              {order.address}<br />
-              {order.city}, {order.state} - {order.pincode}
-            </p>
+            {order.address || order.city || order.state || order.pincode ? (
+              <p className="text-sm text-ink-light leading-relaxed">
+                {order.address && (
+                  <>
+                    {order.address}
+                    <br />
+                  </>
+                )}
+                {[order.city, order.state].filter(Boolean).join(', ')}
+                {order.pincode ? ` - ${order.pincode}` : ''}
+              </p>
+            ) : (
+              <p className="text-sm text-ink-muted">No address provided</p>
+            )}
             {order.notes && (
               <>
                 <p className="text-xs text-ink-muted mt-4 mb-1">Notes</p>

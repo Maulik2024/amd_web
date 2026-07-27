@@ -2,23 +2,24 @@
 
 import Link from 'next/link';
 import { Facebook, Instagram, Mail, MapPin, Phone, Twitter, Youtube } from 'lucide-react';
-import { useState } from 'react';
+// import { useState } from 'react';
+import { getSiteName } from '@/lib/site';
 import type { Settings } from '@/types';
-import { toast } from '@/store/toast-store';
-import { Button } from '../ui/button';
-import { Input } from '../ui/input';
+// import { toast } from '@/store/toast-store';
+// import { Button } from '../ui/button';
+// import { Input } from '../ui/input';
 
 export function Footer({ settings }: { settings: Settings | null }) {
-  const [email, setEmail] = useState('');
+  // const [email, setEmail] = useState('');
 
-  const handleSubscribe = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!email.trim()) return;
-    toast({ title: 'Subscribed!', description: "You're on the list for exclusive offers.", variant: 'success' });
-    setEmail('');
-  };
+  // const handleSubscribe = (e: React.FormEvent) => {
+  //   e.preventDefault();
+  //   if (!email.trim()) return;
+  //   toast({ title: 'Subscribed!', description: "You're on the list for exclusive offers.", variant: 'success' });
+  //   setEmail('');
+  // };
 
-  const siteName = settings?.siteName || 'Beauty Store';
+  const siteName = getSiteName(settings?.siteName);
 
   return (
     <footer className="bg-ink text-cream mt-24">
@@ -81,7 +82,7 @@ export function Footer({ settings }: { settings: Settings | null }) {
 
           <div>
             <h4 className="text-xs uppercase tracking-[0.2em] text-cream/50 mb-4">Stay in the glow</h4>
-            <p className="text-sm text-cream/70 mb-3">Subscribe for offers and new arrivals.</p>
+            {/* <p className="text-sm text-cream/70 mb-3">Subscribe for offers and new arrivals.</p>
             <form onSubmit={handleSubscribe} className="flex gap-2">
               <Input
                 type="email"
@@ -92,7 +93,7 @@ export function Footer({ settings }: { settings: Settings | null }) {
                 className="bg-cream/10 border-cream/20 text-cream placeholder:text-cream/40"
               />
               <Button type="submit" variant="primary" size="default">Join</Button>
-            </form>
+            </form> */}
           </div>
         </div>
 
